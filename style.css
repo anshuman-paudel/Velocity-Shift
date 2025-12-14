@@ -1,0 +1,236 @@
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: url('assets/grass.png') no-repeat center center fixed;
+  background-size: cover;
+  font-family: 'Arial', sans-serif;
+  color: #000;
+}
+
+.game-container {
+  width: 420px;
+  text-align: center;
+  background: rgba(255,255,255,0.05); /* slight transparent container to show grass behind */
+  padding: 10px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+canvas {
+  border-radius: 16px;
+  display: block;
+  margin: 10px auto;
+  background: #fff;
+}
+
+#logo {
+  width: 180px;
+  margin-bottom: 10px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.info-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255,255,255,0.7);
+  padding: 5px 15px;
+  border-radius: 12px;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+#speedometer-container {
+  background: rgba(0,0,0,0.6);
+  padding: 6px 12px;
+  border-radius: 12px;
+  color: #fff;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.start-restart-panel {
+  margin-top: 10px;
+}
+
+.start-restart-panel button {
+  padding: 10px 20px;
+  font-size: 18px;
+  cursor: pointer;
+  border-radius: 12px;
+  border: none;
+  background: #f44336;
+  color: #fff;
+  margin: 5px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.start-restart-panel button:hover {
+  transform: scale(1.05);
+}
+
+.author {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-top: 5px;
+}
+.overlay-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: monospace;
+    background: #080100;
+    color: #fff;
+    padding: 20px 40px;
+    font-size: 24px;
+    border-radius: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    z-index: 10;
+}
+#car-selection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+#cars-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+#cars-container img {
+    width: 60px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+#cars-container img.selected {
+    border-color: #f44336;
+    transform: scale(1.1);
+}
+.game-container {
+    position: relative;
+    width: 420px;           /* slightly wider than canvas for padding */
+    margin: 0 auto;
+    background-color: #ffffff; /* white background for the game area */
+    padding: 10px;
+    border-radius: 16px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+}
+
+/* Center the start/restart button over canvas */
+.overlay-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #786765;
+    color: #fff;
+    padding: 20px 40px;
+    font-size: 24px;
+    border-radius: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    z-index: 10;
+}
+
+/* Car selection images */
+#car-selection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+#cars-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+#cars-container img {
+    width: 60px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+#cars-container img.selected {
+    border-color: #f44336;
+    transform: scale(1.1);
+}
+
+/* Info panel styling */
+.info-panel {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 12px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+}
+
+/* Author text */
+.author {
+    text-align: center;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #555;
+}
+function animatePreStart() {
+    if (gameRunning) return; // stop pre-start animation when game starts
+    drawPreStartScene();
+    requestAnimationFrame(animatePreStart);
+}
+
+window.onload = () => {
+    spawnInitialTraffic();
+    animatePreStart();
+};
+function spawnObjects() {
+    // Traffic cars — reduce spawn chance
+    if (Math.random() < 0.008) {  // was 0.015
+        traffic.push({
+            img: images['car' + (Math.floor(Math.random() * 4) + 1)],
+            lane: Math.floor(Math.random() * 4),
+            y: -120,
+            width: 50,
+            height: 100
+        });
+    }
+
+    // Cone obstacles — reduce spawn chance
+    if (Math.random() < 0.004) {  // was 0.007
+        obstacles.push({
+            img: images.cone,
+            lane: Math.floor(Math.random() * 4),
+            y: -80,
+            width: 40,
+            height: 60
+        });
+    }
+
+    // Brigade obstacles — reduce spawn chance
+    if (Math.random() < 0.0025) {  // was 0.004
+        obstacles.push({
+            img: images.brigade,
+            lane: Math.floor(Math.random() * 4),
+            y: -100,
+            width: 50,
+            height: 80
+        });
+    }
+}

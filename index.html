@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Velocity Shift | Anshuman Paudel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-container">
+    <img src="assets/logo.png" alt="Velocity Shift" id="logo">
+    
+    <!-- Car selection screen -->
+    <div id="car-selection">
+        <p>Select your car:</p>
+        <div id="cars-container"></div>
+    </div>
+
+    <canvas id="gameCanvas" width="400" height="600"></canvas>
+
+    <div class="info-panel">
+      <p id="score">Score: 0</p>
+      <p id="highscore">High Score: 0</p>
+      <div id="speedometer-container">
+          <div id="speedometer">0 km/h</div>
+      </div>
+    </div>
+
+    <div class="overlay-button" id="start-btn">Start Game</div>
+    <div class="overlay-button" id="restart-btn" style="display:none;">Restart Game</div>
+
+    <p class="author">Created by Anshuman Paudel</p>
+</div>
+  <script src="script.js"></script>
+</body>
+</html>
